@@ -25,7 +25,7 @@ struct LendItemView: View {
                         HStack {
                             Text("Artículo:")
                             Spacer()
-                            Text(item.name)
+                            Text(item.itemName)
                                 .fontWeight(.medium)
                         }
                         
@@ -82,7 +82,7 @@ struct LendItemView: View {
                         if let itemId = item.id {
                             firebaseManager.lendItem(
                                 itemId: itemId,
-                                itemName: item.name,
+                                itemName: item.itemName,
                                 borrowerName: borrowerName,
                                 borrowerEmail: borrowerEmail,
                                 notes: notes.isEmpty ? nil : notes

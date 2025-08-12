@@ -23,7 +23,7 @@ struct ItemRowView: View {
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
-                Text(item.name)
+                Text(item.itemName)
                     .font(.headline)
                 
                 Text(item.category)

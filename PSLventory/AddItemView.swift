@@ -12,7 +12,7 @@ struct AddItemView: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject var firebaseManager: FirebaseManager
     
-    @State private var name = ""
+    @State private var itemName = ""
     @State private var number = 1
     @State private var category = ""
     @State private var subcategories = ""
@@ -28,7 +28,7 @@ struct AddItemView: View {
         NavigationView {
             Form {
                 Section(header: Text("Información del Artículo")) {
-                    TextField("Nombre", text: $name)
+                    TextField("Nombre", text: $itemName)
                     
                     Picker("Categoría", selection: $category) {
                         ForEach(categories, id: \.self) { cat in
@@ -55,7 +55,7 @@ struct AddItemView: View {
                     Button("Guardar") {
                         let newItem = Item(
                             category: category,
-                            name: name,
+                            itemName: itemName,
                             number: number,
                             project: project,
                             qr: qr,
@@ -66,7 +66,7 @@ struct AddItemView: View {
                         firebaseManager.addItem(newItem)
                         dismiss()
                     }
-                    .disabled(name.isEmpty || category.isEmpty)
+                    .disabled(itemName.isEmpty || category.isEmpty)
                 }
             }
         }

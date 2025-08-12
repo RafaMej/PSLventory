@@ -9,20 +9,35 @@ import SwiftUI
 import FirebaseFirestore
 
 struct Item: Identifiable, Codable {
-    @DocumentID var id: String?
-    var availableQuantity: Int
-    var category: String
-    var name: String
-    var number: Int
-    var project: String
-    var qr: String
-    var description: String
-    var subcategories: String
-    var totalQuantity: Int
-    var createdAt: Date
+    @DocumentID var documentId: String?  // ID del documento Firestore
         
-        init(category: String,
-             name: String,
+        var id: String?  // Este es el campo 'id' que viene dentro del documento Firestore
+        var availableQuantity: Int
+        var category: String
+        var itemName: String
+        var number: Int
+        var project: String
+        var qr: String
+        var description: String
+        var subcategories: String
+        var totalQuantity: Int
+        
+        enum CodingKeys: String, CodingKey {
+            case id               // campo 'id' dentro del documento
+            case availableQuantity
+            case category
+            case itemName
+            case number
+            case project
+            case qr
+            case description
+            case subcategories
+            case totalQuantity
+        }
+        
+        init(id: String? = nil,
+             category: String,
+             itemName: String,
              number: Int,
              project: String,
              qr: String,
@@ -30,9 +45,9 @@ struct Item: Identifiable, Codable {
              totalQuantity: Int,
              description: String = "") {
             
-            
+            self.id = id
             self.category = category
-            self.name = name
+            self.itemName = itemName
             self.number = number
             self.project = project
             self.qr = qr
@@ -40,7 +55,6 @@ struct Item: Identifiable, Codable {
             self.availableQuantity = totalQuantity
             self.totalQuantity = totalQuantity
             self.description = description
-            self.createdAt = Date()
         }
 }
 

@@ -18,7 +18,7 @@ struct InventoryView: View {
             return firebaseManager.items
         } else {
             return firebaseManager.items.filter { item in
-                item.name.localizedCaseInsensitiveContains(searchText) ||
+                item.itemName.localizedCaseInsensitiveContains(searchText) ||
                 item.category.localizedCaseInsensitiveContains(searchText)
             }
         }
