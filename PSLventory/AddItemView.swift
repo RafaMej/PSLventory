@@ -13,8 +13,7 @@ struct AddItemView: View {
     @EnvironmentObject var firebaseManager: FirebaseManager
     
     @State private var itemName = ""
-    @State private var number = 1
-    @State private var category = ""
+    @State private var category = "Cables"
     @State private var subcategories = ""
     @State private var project = ""
     @State private var qr = ""
@@ -22,7 +21,7 @@ struct AddItemView: View {
     @State private var description = ""
     
     
-    let categories = ["Electrónicos", "Herramientas", "Oficina", "Laboratorio", "Accesorios", "Otros"]
+    let categories = ["Cables", "Tools", "Components", "Hardware", "General"]
     
     var body: some View {
         NavigationView {
@@ -56,7 +55,6 @@ struct AddItemView: View {
                         let newItem = Item(
                             category: category,
                             itemName: itemName,
-                            number: number,
                             project: project,
                             qr: qr,
                             subcategories: subcategories,

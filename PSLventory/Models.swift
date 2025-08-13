@@ -15,7 +15,7 @@ struct Item: Identifiable, Codable {
         var availableQuantity: Int
         var category: String
         var itemName: String
-        var number: Int
+        var number: Int = 0
         var project: String
         var qr: String
         var description: String
@@ -38,7 +38,7 @@ struct Item: Identifiable, Codable {
         init(id: String? = nil,
              category: String,
              itemName: String,
-             number: Int,
+             number: Int = 0,
              project: String,
              qr: String,
              subcategories: String,
@@ -56,6 +56,12 @@ struct Item: Identifiable, Codable {
             self.totalQuantity = totalQuantity
             self.description = description
         }
+    
+}
+extension Item {
+    var clampedAvailable: Int {
+        max(0, min(availableQuantity, totalQuantity))
+    }
 }
 
 struct Loan: Identifiable, Codable {
